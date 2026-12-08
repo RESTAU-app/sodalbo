@@ -1,0 +1,94 @@
+# Who reviews which folder. GitHub asks the owners listed on the LAST matching line to review a
+# pull request that changes those files. Every line also lists a second person, because nobody can
+# approve their own pull request.
+#
+# BEFORE PUSHING: replace each placeholder with the member's real GitHub username, for example
+#   @member2-username  ->  @amina-dev
+# (Or create Organization teams and use @your-org/team-name.)
+#
+# Member 1 = team lead (core backend, security, orders, payments, API client)
+# Member 2 = customer app & design      Member 3 = backend API
+# Member 4 = database & data            Member 5 = admin app & QA
+
+# Default: anything not listed below
+*                                                   @member1-username @member3-username
+
+# Repository settings and plan documents
+/.github/                                           @member1-username
+/CONTRIBUTING.md                                    @member1-username
+/docs/                                              @member1-username @member3-username
+/docs/DATABASE_SCHEMA.md                            @member4-username @member1-username
+/docs/TESTING_REPORT.md                             @member5-username @member1-username
+/docs/UI_UX_GUIDE.md                                @member2-username @member5-username @member1-username
+/design/                                            @member2-username @member5-username @member1-username
+
+# ---------- server/ ----------
+# Core, security, auth, orders, payments, storage, utils: Member 1
+/server/                                            @member1-username @member3-username
+
+# Catalog, profile, admin menu / uploads / restaurant / admin profile: Member 3
+/server/src/routes/catalog.routes.js                @member3-username @member1-username
+/server/src/routes/profile.routes.js                @member3-username @member1-username
+/server/src/routes/admin/menu.routes.js             @member3-username @member1-username
+/server/src/routes/admin/upload.routes.js           @member3-username @member1-username
+/server/src/routes/admin/restaurant.routes.js       @member3-username @member1-username
+/server/src/routes/admin/profile.routes.js          @member3-username @member1-username
+/server/src/controllers/catalog.controller.js       @member3-username @member1-username
+/server/src/controllers/profile.controller.js       @member3-username @member1-username
+/server/src/controllers/admin/menu.controller.js    @member3-username @member1-username
+/server/src/controllers/admin/upload.controller.js  @member3-username @member1-username
+/server/src/controllers/admin/restaurant.controller.js @member3-username @member1-username
+/server/src/controllers/admin/profile.controller.js @member3-username @member1-username
+/server/src/services/catalog.service.js             @member3-username @member1-username
+/server/src/services/profile.service.js             @member3-username @member1-username
+/server/src/services/admin/menu.service.js          @member3-username @member1-username
+/server/src/services/admin/restaurant.service.js    @member3-username @member1-username
+/server/src/services/admin/profile.service.js       @member3-username @member1-username
+/server/src/validators/catalog.schemas.js           @member3-username @member1-username
+/server/src/validators/profile.schemas.js           @member3-username @member1-username
+/server/src/validators/admin.menu.schemas.js        @member3-username @member1-username
+/server/src/validators/admin.restaurant.schemas.js  @member3-username @member1-username
+/server/src/validators/admin.misc.schemas.js        @member3-username @member4-username @member1-username
+/server/postman/                                    @member3-username @member1-username
+/server/tests/catalog/                              @member3-username @member1-username
+/server/tests/profile/                              @member3-username @member1-username
+/server/tests/admin/menu.test.js                    @member3-username @member1-username
+/server/tests/admin/upload.test.js                  @member3-username @member1-username
+/server/tests/admin/restaurant.test.js              @member3-username @member1-username
+/server/tests/admin/profile.test.js                 @member3-username @member1-username
+/server/tests/e2e/security.test.js                  @member3-username @member1-username
+
+# Models, queries, seed and admin scripts, dashboard and customers: Member 4
+/server/src/models/                                 @member4-username @member1-username
+/server/src/queries/                                @member4-username @member1-username
+/server/scripts/                                    @member4-username @member1-username
+/server/src/routes/admin/dashboard.routes.js        @member4-username @member1-username
+/server/src/routes/admin/customers.routes.js        @member4-username @member1-username
+/server/src/controllers/admin/dashboard.controller.js @member4-username @member1-username
+/server/src/controllers/admin/customers.controller.js @member4-username @member1-username
+/server/src/services/admin/dashboard.service.js     @member4-username @member1-username
+/server/src/services/admin/customer.service.js      @member4-username @member1-username
+/server/tests/queries/                              @member4-username @member1-username
+/server/tests/admin/dashboard.test.js               @member4-username @member1-username
+/server/tests/admin/customers.test.js               @member4-username @member1-username
+
+# Test helpers and end-to-end workflow tests: Member 5
+/server/tests/helpers/                              @member5-username @member1-username
+/server/tests/e2e/workflow.test.js                  @member5-username @member1-username
+
+# ---------- mobile/ ----------
+# App setup, theme, shared UI kit, customer portal: Member 2
+/mobile/                                            @member2-username @member1-username
+
+# Sign-in screens and the admin portal: Member 5
+/mobile/app/(auth)/                                 @member5-username @member1-username
+/mobile/app/(admin)/                                @member5-username @member1-username
+/mobile/src/components/admin/                       @member5-username @member1-username
+/mobile/src/hooks/admin/                            @member5-username @member1-username
+
+# API client, login state, types, shared constants and helpers: Member 1
+/mobile/src/api/                                    @member1-username @member2-username
+/mobile/src/store/AuthContext.tsx                   @member1-username @member2-username
+/mobile/src/types/                                  @member1-username @member2-username
+/mobile/src/constants/                              @member1-username @member2-username
+/mobile/src/utils/                                  @member1-username @member2-username

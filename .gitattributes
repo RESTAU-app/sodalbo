@@ -1,0 +1,19 @@
+# Store text files with LF line endings and check them out with LF on every PC (Windows too),
+# so Prettier and diffs behave the same for every member.
+* text=auto eol=lf
+
+# Binary files: never touch their line endings.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.xlsx binary
+*.mp4 binary
+*.zip binary
